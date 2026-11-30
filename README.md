@@ -10,6 +10,7 @@ Shell, prompt, and editor config synced between Macs.
 - `bin/` — standalone helper scripts, invoked by absolute path (not on `$PATH`), except `claude-tts` which `link.sh` exposes on `$PATH` via `~/.local/bin`
 - `ghostty/` — Ghostty terminal emulator config
 - `espanso/` — espanso text expander: global config (`config/`) and snippets (`match/`)
+- `claude/skills/` — Claude Code skills; `link.sh` links each folder into `~/.claude/skills/`
 - `link.sh` — idempotent symlink installer with backups
 - `install-deps.sh` — installs Homebrew dependencies (idempotent)
 - `Brewfile` — declarative list of brew formulae and casks
@@ -93,3 +94,15 @@ this script (adjust the path if the repo isn't at `~/dev/dotfiles`):
 - `SessionEnd` → `.../bin/claude-tts cleanup` — drop the session's toggle file
 
 Add each alongside any existing hooks for that event rather than replacing them.
+
+## Voice bridge (`claude/skills/voice-bridge`)
+
+Lets a voice conversation in the Claude chat app ("the bridge") talk to a Claude Code session, through plain-text files in a Google Drive folder. In Claude Code, `/voice-bridge <topic>` starts a session and names it; in voice mode, say "join <name>".
+
+One-time setup per machine (each Mac uses its own Google account):
+
+1. Install Google Drive for desktop and sign in. Exactly one account on the Mac should have a `voice-bridge` folder; the script refuses to guess between two.
+2. Create a private `voice-bridge` folder in My Drive and check its sharing settings, since an organization's default link sharing can apply.
+3. In the Claude chat app: connect the Google Drive connector to the same Google account, create a project, and paste `claude/skills/voice-bridge/INSTRUCTIONS.md` as its instructions. Paste it again whenever that file changes; nothing else reaches the voice side.
+
+Session state (read position, watcher pidfile, drafts) lives in `~/.local/state/voice-bridge/` and isn't tracked.
