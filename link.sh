@@ -127,5 +127,12 @@ done
 link "$REPO_DIR/espanso/config/default.yml" "$ESPANSO_DIR/config/default.yml"
 link "$REPO_DIR/espanso/match/base.yml"     "$ESPANSO_DIR/match/base.yml"
 
+# Claude Code skills — each skill folder links as a whole, so files added to
+# it later need no new link lines.
+for src in "$REPO_DIR"/claude/skills/*/; do
+    src="${src%/}"
+    link "$src" "$HOME/.claude/skills/$(basename "$src")"
+done
+
 echo
 echo "done. backups (if any) at: $BACKUP_DIR"
